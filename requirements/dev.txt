@@ -62,8 +62,6 @@ boltons==23.1.1
     #   -r requirements/ci.txt
     #   face
     #   glom
-build==1.0.3
-    # via pip-tools
 bump2version==1.0.1
     # via -r requirements/dev.in
 cbor2==5.6.5
@@ -90,8 +88,6 @@ cffi==1.16.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   cryptography
-cfgv==3.4.0
-    # via pre-commit
 charset-normalizer==3.3.2
     # via
     #   -c requirements/ci.txt
@@ -105,7 +101,6 @@ click==8.1.7
     #   click-didyoumean
     #   click-plugins
     #   click-repl
-    #   pip-tools
 click-didyoumean==0.3.0
     # via
     #   -c requirements/ci.txt
@@ -160,8 +155,6 @@ ddt-api-calls==0.3.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-distlib==0.3.8
-    # via virtualenv
 django==5.2
     # via
     #   -c requirements/ci.txt
@@ -422,8 +415,6 @@ faker==22.6.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   factory-boy
-filelock==3.13.1
-    # via virtualenv
 freezegun==1.4.0
     # via
     #   -c requirements/ci.txt
@@ -441,8 +432,6 @@ glom==23.5.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-identify==2.5.33
-    # via pre-commit
 idna==3.6
     # via
     #   -c requirements/ci.txt
@@ -507,8 +496,6 @@ maykin-2fa==1.0.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-nodeenv==1.8.0
-    # via pre-commit
 notifications-api-common==0.7.2
     # via
     #   -c requirements/ci.txt
@@ -534,9 +521,7 @@ oyaml==1.0
     #   -r requirements/ci.txt
     #   commonground-api-common
 packaging==23.2
-    # via
-    #   build
-    #   sphinx
+    # via sphinx
 pandas==3.0.2
     # via
     #   -c requirements/ci.txt
@@ -555,19 +540,11 @@ pillow==10.2.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-markdownx
-pip==26.1.1
-    # via pip-tools
-pip-tools==7.3.0
-    # via -r requirements/dev.in
-platformdirs==4.1.0
-    # via virtualenv
 polib==1.2.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-rosetta
-pre-commit==3.6.0
-    # via -r requirements/dev.in
 prompt-toolkit==3.0.43
     # via
     #   -c requirements/ci.txt
@@ -605,8 +582,6 @@ pyopenssl==24.0.0
     #   -r requirements/ci.txt
     #   django-simple-certmanager
     #   webauthn
-pyproject-hooks==1.0.0
-    # via build
 pyquery==2.0.0
     # via
     #   -c requirements/ci.txt
@@ -644,7 +619,6 @@ pyyaml==6.0.1
     #   -r requirements/ci.txt
     #   drf-spectacular
     #   oyaml
-    #   pre-commit
 qrcode==6.1
     # via
     #   -c requirements/ci.txt
@@ -696,8 +670,6 @@ setuptools==81.0.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-    #   nodeenv
-    #   pip-tools
 six==1.16.0
     # via
     #   -c requirements/ci.txt
@@ -790,8 +762,6 @@ vine==5.1.0
     #   amqp
     #   celery
     #   kombu
-virtualenv==20.25.0
-    # via pre-commit
 waitress==2.1.2
     # via
     #   -c requirements/ci.txt
@@ -823,8 +793,6 @@ webtest==3.0.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-webtest
-wheel==0.42.0
-    # via pip-tools
 wrapt==1.14.1
     # via
     #   -c requirements/ci.txt

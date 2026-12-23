@@ -1,8 +1,6 @@
 -c ci.txt
 
 # Helpers
-pip-tools
-pre-commit
 bump2version
 gitpython
 
