@@ -5,7 +5,7 @@ from django.shortcuts import redirect
 from django.views.generic import TemplateView
 
 from allauth.account.utils import get_next_redirect_url
-from allauth.account.views import RedirectAuthenticatedUserMixin
+from allauth.account.mixins import RedirectAuthenticatedUserMixin
 from two_factor.views import LoginView as _LoginView
 
 
