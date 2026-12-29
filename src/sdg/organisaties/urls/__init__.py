@@ -15,4 +15,8 @@ urlpatterns = [
         r"^(?P<pk>[\d]+)/roles/",
         include("sdg.organisaties.urls.roles", namespace="roles"),
     ),
+    re_path(
+        r"^(?P<pk>[\d]+)/link_rapportage/",
+        include("sdg.organisaties.urls.broken_links", namespace="broken_links"),
+    ),
 ]

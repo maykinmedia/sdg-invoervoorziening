@@ -1,0 +1,71 @@
+{% extends 'organisaties/base.html' %}
+{% load i18n producten utils humanize %}
+
+{% block title %}SDG | {% trans "Link rapportage" %}{% endblock %}
+{% block page_title %}{% trans "Link rapportage" %}{% endblock %}
+{% block page_intro %}
+    <p class="subheading">
+        {% blocktranslate %}
+            Hieronder staan de links die voorkomen in de verschillende velden bij producten die volgens de
+            SDG niet goed bereikbaar zijn. Het kan zijn dat een link onterecht wordt aangemerkt als onbereikbaar.
+            In dat geval kan je 'negeren' aanvinken om er geen meldingen meer van te ontvangen.
+        {% endblocktranslate %}
+    </p>
+{% endblock %}
+
+{% block inner_content %}
+    <form method="post" class="form" id="broken-links">
+        {% csrf_token %}
+        {{ form.management_form }}
+        {% for product, forms in formset.items %}
+            <h3>{{ product }}</h3>
+            <div class="tabs">
+                <div class="tabs__tab-contents">
+                    <table class="tabs__table">
+                        <thead>
+                        <tr>
+                            <th class="tabs__table-header">{% trans "Veld" %}</th>
+                            <th class="tabs__table-header">{% trans "URL" %}</th>
+                            <th class="tabs__table-header">{% trans "Vanaf datum" %}</th>
+                            <th class="tabs__table-header">{% trans "Opties" %}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            {% for form in forms %}
+                                <tr>
+                                    {{ form.id }}
+                                    <td class="tabs__table-cell">{{ form.instance.occurring_field }}</td>
+                                    <td class="tabs__table-cell">
+                                        <a href={% url "organisaties:productenlijst:producten:edit" object.id form.instance.product.catalogus.pk form.instance.product.pk %}>
+                                            {{ form.instance.url }}
+                                        </a>
+                                    </td>
+                                    <td class="tabs__table-cell">{{ form.instance.last_checked }}</td>
+                                    <td class="tabs__table-cell">
+                                        <fieldset class="form__group--nopad">
+                                            <div class="pretty p-default p-curve p-pulse">
+                                                {{ form.ignore|addclass:"form__checkbox" }}
+                                                <div class="state p-primary">
+                                                    <label for="{{ form.ignore.id_for_label }}" class="checkbox ">
+                                                        {% trans "Negeren" %}
+                                                    </label>
+                                                </div>
+                                                {% if form.ignore.errors %}
+                                                    {{ form.ignore.errors }}
+                                                {% endif %}
+                                            </div>
+                                        </fieldset>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
+        <hr class="divider">
+        <div class="form__buttons">
+            <input type="submit" class="button" value="{% trans 'Opslaan' %}">
+        </div>
+    </form>
+{% endblock inner_content %}

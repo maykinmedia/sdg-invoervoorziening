@@ -7,7 +7,6 @@ from ...periodic_tasks_dump import dump_tasks
 
 
 class Command(BaseCommand):
-
     def add_arguments(self, parser):
         parser.add_argument(
             "--file-path-normal",
