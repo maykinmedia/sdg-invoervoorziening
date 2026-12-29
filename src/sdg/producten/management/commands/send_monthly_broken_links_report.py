@@ -85,7 +85,7 @@ class Command(BaseCommand):
         grouped_users = defaultdict(lambda: ([], set(), None))
 
         # First create mailing list
-        for broken_link in BrokenLinks.objects.filter(error_count__gte=3):
+        for broken_link in BrokenLinks.objects.filter(error_count__gte=3, ignore=False):
             lokale_overheid: LokaleOverheid = (
                 broken_link.product.catalogus.lokale_overheid
             )
