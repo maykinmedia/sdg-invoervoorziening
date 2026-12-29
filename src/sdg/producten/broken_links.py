@@ -173,6 +173,10 @@ def _handle_response_code(
     :param founded_status_code: The response status code of the requested url
     :param error_message: Any error message from the request
     """
+    # Good status return without ignore reference
+    if founded_status_code not in [404, 420]:
+        return
+
     broken_link, _ = BrokenLinks.objects.get_or_create(
         product_id=product_pk,
         url=url[:2000],
@@ -180,9 +184,9 @@ def _handle_response_code(
         url_label=url_label,
     )
 
-    # Good status return without ignore reference
-    if founded_status_code not in [404, 420]:
-        return
+    # do not increment error count if broken link is set to be ignored.
+    if broken_link.ignore:
+        return broken_link.id
 
     # Definitely broken
     broken_link.increment_error_count()

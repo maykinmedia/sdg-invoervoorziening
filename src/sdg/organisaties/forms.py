@@ -1,5 +1,5 @@
 from django import forms
-from django.forms import inlineformset_factory
+from django.forms import inlineformset_factory, modelformset_factory
 from django.utils.translation import gettext_lazy as _
 
 from sdg.accounts.models import Role
@@ -10,6 +10,13 @@ from sdg.organisaties.models import (
     LokaleOverheid,
     Lokatie as Locatie,
 )
+from sdg.producten.models import BrokenLinks
+
+
+class BrokenLinkForm(forms.ModelForm):
+    class Meta:
+        model = BrokenLinks
+        fields = ("ignore",)
 
 
 class LokaleOverheidForm(forms.ModelForm):
@@ -121,3 +128,6 @@ class BevoegdeOrganisatieForm(forms.ModelForm):
 BevoegdeOrganisatieInlineFormSet = inlineformset_factory(
     LokaleOverheid, BevoegdeOrganisatie, form=BevoegdeOrganisatieForm, extra=0
 )
+
+
+BrokenLinkFormFormSet = modelformset_factory(BrokenLinks, form=BrokenLinkForm, extra=0)

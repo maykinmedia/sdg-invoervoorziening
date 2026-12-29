@@ -589,6 +589,10 @@ class BrokenLinks(models.Model):
     last_checked = models.DateTimeField(auto_now=True)
     occurring_field = models.TextField(default="")
     url_label = models.TextField(default="")
+    ignore = models.BooleanField(
+        default=False,
+        help_text=_("Ignore the broken link in the email and detection code."),
+    )
 
     def increment_error_count(self):
         self.error_count += 1
