@@ -548,9 +548,14 @@ CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
+CELERY_TIMEZONE = "Europe/Amsterdam"
+CELERY_ENABLE_UTC = True
 CELERY_TASK_TIME_LIMIT = 60 * 60  # 1 hour
 CELERY_TASK_SOFT_TIME_LIMIT = 50 * 60  # 50 minutes
 CELERY_BEAT_SCHEDULER = "django_celery_beat.schedulers:DatabaseScheduler"
+# instead of syncing every 3 minutes (default) sync after every task send
+CELERY_BEAT_SYNC_EVERY = 1
+CELERY_BEAT_CRON_STARTING_DEADLINE = 60
 SILENCED_SYSTEM_CHECKS = ["utils.E001"]
 
 # Django privates
